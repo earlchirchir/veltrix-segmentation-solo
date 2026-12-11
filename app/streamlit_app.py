@@ -1,4 +1,4 @@
-"""Veltrix Customer & Buyer Segmentation — Interactive Streamlit App."""
+"""Veltrix Customer & Buyer Segmentation: Interactive Streamlit App."""
 
 from pathlib import Path
 import joblib
@@ -54,7 +54,7 @@ def predict_customer(inputs: dict, bundle: dict) -> tuple[int, dict, list[str]]:
     seg_id = int(model.predict(X_row, categorical=cat_idx)[0])
     persona = bundle["persona_lookup"][seg_id]
 
-    # Plain-English key drivers explaining this prediction
+    # Key drivers behind this prediction
     reasons = []
     if inputs["primary_intent"] == "Rent":
         reasons.append(f"Rent intent with £{inputs['clean_rent_budget_pcm_gbp']:,.0f}/pcm budget")
@@ -65,7 +65,7 @@ def predict_customer(inputs: dict, bundle: dict) -> tuple[int, dict, list[str]]:
     if inputs["is_overseas"] == 1 or inputs["night_session_share"] >= 0.20:
         reasons.append(f"Overseas / off-hours browsing ({inputs['night_session_share']*100:.0f}% night sessions)")
     if inputs["total_sessions"] == 0:
-        reasons.append("Offline engagement (0 web sessions — phone/branch channel)")
+        reasons.append("Offline engagement (0 web sessions, phone/branch channel)")
     elif inputs["total_sessions"] >= 20 and inputs["enquiry_count"] == 0:
         reasons.append(f"Heavy browsing ({int(inputs['total_sessions'])} sessions) with 0 enquiries")
     if inputs["budget_missing"] == 1:
@@ -166,14 +166,14 @@ def main():
     bundle = load_bundle()
 
     st.sidebar.title("🏠 Veltrix Segmentation")
-    st.sidebar.caption("Winning model: **K-Prototypes (K = 7, γ = 0.5)**\nSynthetic UK estate agency dataset (100,573 deduplicated customers).")
+    st.sidebar.caption("Winning model: K-Prototypes (K = 7, gamma = 0.5)\nSynthetic UK estate agency dataset (100,573 deduplicated customers).")
     page = st.sidebar.radio("Navigate", ["Predict my segment", "Compare models", "Personas"])
 
     if page == "Predict my segment":
         st.title("Predict My Customer Segment & Routing Tier")
         st.write(
             "Enter a customer's profile, budget, and browsing behaviour below (or pick a quick demo preset) to assign one of the "
-            "**7 Veltrix Personas** and its **P1–P3 sales routing tier** using the exact training preprocessing pipeline."
+            "7 Veltrix Personas and its P1 to P3 sales routing tier using the exact training preprocessing pipeline."
         )
 
         preset_name = st.selectbox("Quick-fill demo profile (optional)", list(PRESETS.keys()))
@@ -219,14 +219,14 @@ def main():
                 st.subheader("3. Web & Funnel Activity")
                 total_sessions = st.number_input("Total web sessions", min_value=0, max_value=112, value=int(round(get_num("total_sessions"))), step=1)
                 primary_device = st.selectbox("Primary device", opts["primary_device"], index=opts["primary_device"].index(get_cat("primary_device", "Mobile")))
-                night_session_share = st.slider("Night session share (22:00–06:00 UK)", 0.0, 1.0, float(get_num("night_session_share")), 0.01)
+                night_session_share = st.slider("Night session share (22:00 to 06:00 UK)", 0.0, 1.0, float(get_num("night_session_share")), 0.01)
                 mobile_session_share = st.slider("Mobile session share", 0.0, 1.0, float(get_num("mobile_session_share")), 0.05)
                 avg_session_duration_sec = st.number_input("Avg session duration (sec)", min_value=0.0, max_value=2000.0, value=float(get_num("avg_session_duration_sec")), step=30.0)
                 virtual_tour_share = st.slider("Virtual tour view share", 0.0, 1.0, float(get_num("virtual_tour_share")), 0.01)
                 save_share = st.slider("Saved-property view share", 0.0, 1.0, float(get_num("save_share")), 0.01)
                 new_build_view_share = st.slider("New-build view share", 0.0, 1.0, float(get_num("new_build_view_share")), 0.05)
 
-            with st.expander("4. Sales Funnel & Marketing Inputs (optional — defaults to dataset medians)", expanded=False):
+            with st.expander("4. Sales Funnel & Marketing Inputs (optional, defaults to dataset medians)", expanded=False):
                 f1, f2, f3 = st.columns(3)
                 with f1:
                     enquiry_count = st.number_input("Enquiry count (leads)", min_value=0, max_value=15, value=int(round(get_num("enquiry_count"))), step=1)
@@ -266,8 +266,8 @@ def main():
             st.markdown("---")
             st.markdown(
                 f"<div style='padding:18px;border-radius:10px;border-left:8px solid {color};background:#f8f9fa;'>"
-                f"<h2 style='margin:0;color:{color};'>Tier {tier} — {persona['persona_name']} (Segment {seg_id})</h2>"
-                f"<p style='margin:6px 0 0 0;font-size:16px;'><b>Recommended Action:</b> {sla}</p>"
+                f"<h2 style='margin:0;color:{color};'>Tier {tier}: {persona['persona_name']} (Segment {seg_id})</h2>"
+                f"<p style='margin:6px 0 0 0;font-size:16px;'>Recommended Action: {sla}</p>"
                 f"</div>",
                 unsafe_allow_html=True,
             )
@@ -277,17 +277,18 @@ def main():
             m3.metric("Mean Revenue / Cust", f"£{persona['mean_revenue_gbp']:,.0f}")
             m4.metric("Late-Payment Rate (Payers)", f"{persona['late_payment_rate_pct']:.1f}%")
 
-            st.subheader("Why this segment?")
-            st.write(persona["description"])
-            st.markdown("**Key signals from your inputs:**")
+            st.subheader("Segment summary")
+            desc_text = str(persona["description"]).replace("\u2013", " to ").replace("\u2014", ", ")
+            st.write(desc_text)
+            st.write("Key signals from the entered inputs:")
             for r in reasons:
-                st.markdown(f"- {r}")
+                st.write(f"- {r}")
 
     elif page == "Compare models":
         st.title("Model Comparison & Validation")
         st.write(
-            "We evaluated **K-Means** (`K=2..12`), **K-Prototypes** (`K=6..9`, `gamma=0.5`), **K-Modes** (`K=6..9`), and "
-            "**Hierarchical Ward** (`K=8` sanity check, `ARI = 0.5786` vs K-Prototypes). All runs were logged in MLflow (`random_state=42`)."
+            "K-Means (K = 2 to 12), K-Prototypes (K = 6 to 9, gamma = 0.5), K-Modes (K = 6 to 9) and "
+            "Hierarchical Ward (K = 8 sanity check, ARI = 0.5786 against K-Prototypes) were compared. All runs were logged in MLflow (random_state = 42)."
         )
 
         val_df = load_table("validation_candidates")
@@ -302,19 +303,19 @@ def main():
                 "smallest_cluster_pct": "Smallest Cluster %",
                 "boot_ari_mean": "Bootstrap ARI (Mean)",
                 "boot_ari_std": "Bootstrap ARI (SD)",
-                "conv_cramers_v": "Conv Cramér's V",
+                "conv_cramers_v": "Conv Cramer's V",
                 "conv_spread_pp": "Conv Spread (pp)",
-                "rev_eps2": "Revenue ε²",
-                "late_eps2": "Late-Pay ε²",
+                "rev_eps2": "Revenue Eps-Sq",
+                "late_eps2": "Late-Pay Eps-Sq",
             }),
             width="stretch",
             hide_index=True,
         )
 
         st.success(
-            "**Winner: K-Prototypes (K = 7, γ = 0.5)** — Highest balance of mixed-data Gower silhouette (`0.1663`), "
-            "strong 30-resample bootstrap stability (`ARI = 0.8055 ± 0.1169`), 29.5 pp conversion spread, 44× revenue ratio, "
-            "zero redundant cluster splits, and leakage-sensitivity robustness (`ARI = 0.8878` without funnel features)."
+            "Selected model: K-Prototypes (K = 7, gamma = 0.5). It achieved a mixed-data Gower silhouette of 0.1663, "
+            "30-resample bootstrap stability of 0.8055 (SD 0.1169), a 29.5 pp conversion spread, a 44x revenue ratio, "
+            "leakage sensitivity ARI of 0.8878 without funnel features, and post-lock answer-key ARI of 0.6361."
         )
 
         st.subheader("Candidate Comparison Chart")
@@ -325,14 +326,14 @@ def main():
             st.subheader("K-Means Elbow & Silhouette Curve")
             st.image(str(ASSETS_DIR / "kmeans_elbow_silhouette.png"), width="stretch")
         with c2:
-            st.subheader("All Models (K = 6–9) Silhouette & Balance")
+            st.subheader("All Models (K = 6 to 9) Silhouette & Balance")
             st.image(str(ASSETS_DIR / "clustering_model_comparison.png"), width="stretch")
 
     else:
-        st.title("Winning Personas & P1–P3 Routing Tiers")
+        st.title("Winning Personas & P1 to P3 Routing Tiers")
         personas_df = load_table("personas")
 
-        st.subheader("7 Actionable Customer Personas (K-Prototypes K = 7)")
+        st.subheader("7 Customer Personas (K-Prototypes K = 7)")
         st.dataframe(
             personas_df[[
                 "tier", "segment", "persona_name", "customers", "share_pct",

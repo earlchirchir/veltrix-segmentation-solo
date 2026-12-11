@@ -1,6 +1,6 @@
 # Veltrix Customer Demand Report (Synthetic Dataset)
 
-Summarises demand across 100,573 deduplicated customers by region, property type, buyer price band, finance type, and payment method.
+This report summarises customer demand across 100,573 deduplicated records by UK region, property type, buyer price band, finance type, and payment method.
 
 ## 1. Demand by Preferred UK Region Viewed
 | preferred_region_viewed | customers | conv_pct | mean_rev |
@@ -27,13 +27,13 @@ Summarises demand across 100,573 deduplicated customers by region, property type
 | Terraced | 1916 | 18.8 | 49763.0 |
 | Maisonette | 114 | 17.5 | 41445.0 |
 
-## 3. Buyer Demand by Cleaned Price Band (Buy Intent Only)
+## 3. Buyer Demand by Price Band (Buy Intent Only)
 | price_band | customers | conv_pct | mean_rev |
 | --- | --- | --- | --- |
 | Under £200k | 14560 | 19.6 | 55502.0 |
-| £200k–£350k | 31723 | 13.3 | 44077.0 |
-| £350k–£500k | 17965 | 11.4 | 45308.0 |
-| £500k–£750k | 11709 | 11.3 | 55093.0 |
+| £200k to £350k | 31723 | 13.3 | 44077.0 |
+| £350k to £500k | 17965 | 11.4 | 45308.0 |
+| £500k to £750k | 11709 | 11.3 | 55093.0 |
 | £750k+ | 3731 | 10.7 | 71320.0 |
 
 ## 4. Demand by Stated Finance Type
@@ -49,7 +49,7 @@ Summarises demand across 100,573 deduplicated customers by region, property type
 | Company let | 2672 | 28.3 | 15043.0 |
 | Equity release | 1205 | 19.4 | 74448.0 |
 
-## 5. Payment Methods Used Across Completed Transactions (`payments` table)
+## 5. Payment Methods Across Completed Transactions
 | payment_method | payments | total_gbp_m | late_pct |
 | --- | --- | --- | --- |
 | Bank transfer | 46825 | 408.4 | 4.06 |

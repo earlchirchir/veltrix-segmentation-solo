@@ -1,100 +1,90 @@
-# Veltrix Customer & Buyer Segmentation
+# Veltrix Customer and Buyer Segmentation
 
 ## 1. Overview
-Veltrix is a **synthetic** UK estate agency and new-homes developer dataset (`102,000` raw customer records -> `100,573` unique customers; `19.13M` rows across 13 Parquet tables; Jan 2023 – Sep 2026).  
-Treating every lead identically wastes agent time on passive browsers (`0.6%` conversion) while delaying responses to high-value buyers (replies under 1 hour convert at `29.7%` vs `0.6%` after 24 hours).  
-Using **K-Prototypes (`K = 7`, `gamma = 0.5`)** on 29 clean, leakage-free customer features, we segmented Veltrix's base into **7 actionable personas** and **P1–P3 routing tiers** — achieving **`0.8055`** bootstrap stability, **`0.6361`** Adjusted Rand Index against the restricted hidden-persona key (target `>= 0.50`), and routing the top **19.0%** of customers (`P1`) to target **36.3% of total revenue**.
+Veltrix is a synthetic UK estate agency and new-homes developer dataset containing 102,000 raw customer records (100,573 unique customers after deduplication) and 19,129,517 rows across 13 Parquet tables from 1 January 2023 to 30 September 2026.
 
----
+Treating every enquiry in the same way spends agent time on passive browsers (0.56% conversion) while delaying replies to high-value buyers (replies within 1 hour convert at 29.7%, compared with 0.6% after 24 hours).
+
+K-Prototypes with K = 7 and gamma = 0.5 was trained on 29 prepared, leakage-free customer features to form 7 customer personas and P1 to P3 routing tiers. The model achieved 0.8055 bootstrap stability across 30 resamples and an Adjusted Rand Index (ARI) of 0.6361 against the restricted hidden-persona key (target 0.50 or higher). Routing the top 19.0% of customers (Tier P1) targets 36.3% of total revenue.
 
 ## 2. Repository Structure
 ```text
 veltrix-segmentation-solo/
-├── app/                         # Lightweight Streamlit app (~1.0 MB) & saved 20 KB K=7 model bundle
-├── data/                        # Local only (ignored by Git): raw Parquet tables & CSV copies
-├── deliverables/                # Non-technical PowerPoint deck & presenter numbers cheat sheet
-├── docs/                        # Data quality log/report, EDA summary, decision log, runbook, run summary
-├── features/                    # Local Parquet feature/outcome/segment tables (ignored) & feature dictionary
+├── app/                         # Streamlit app (~1.0 MB) and saved 19.8 KB K=7 model bundle
+├── data/                        # Local only (ignored by Git): raw Parquet tables and CSV copies
+├── deliverables/                # PowerPoint presentation deck and presenter numbers sheet
+├── docs/                        # Data quality log and report, EDA summary, decision log, runbook, run summary
+├── features/                    # Local Parquet feature, outcome, and segment tables (ignored) and feature dictionary
 ├── mlruns/                      # Local MLflow experiment store (ignored by Git; 20 tracked runs)
-├── notebooks/                   # 8 sequential step-by-step notebooks + appendix (+ _archive_v1 backup)
+├── notebooks/                   # 8 sequential notebooks, appendix, and _archive_v1 backup
 ├── reports/                     # Validation, demand, and segment reports, 7 persona cards, PNG figures
-├── scripts/                     # Standalone batch scoring & dry-run monthly refresh scripts
+├── scripts/                     # Standalone batch scoring and dry-run monthly refresh scripts
 ├── convert_to_csv.py            # DuckDB Parquet-to-CSV export script
 ├── requirements.txt             # Project Python dependencies (Python 3.11)
-└── README.md                    # Project overview & setup guide
+└── README.md                    # Project overview and setup guide
 ```
-
----
 
 ## 3. Workflow and Notebooks
 
 | Notebook | Focus | Primary Outputs |
-|---|---|---|
-| [01_data_extraction.ipynb](notebooks/01_data_extraction.ipynb) | Connect DuckDB to all 13 Parquet tables, inventory rows/keys, verify CSV copies | Table inventory, `data/csv/*.csv` |
-| [02_data_cleaning.ipynb](notebooks/02_data_cleaning.ipynb) | Audit missing values, budget typos, labels, duplicates & 100.0% active-lead match rate | `docs/data_quality_log.csv` |
-| [03_eda.ipynb](notebooks/03_eda.ipynb) | 10 plain-English business charts (seasonality, stamp duty spike, response speed, baselines) | `reports/figures/eda_*.png`, `docs/eda_summary.md` |
-| [04_feature_engineering.ipynb](notebooks/04_feature_engineering.ipynb) | Aggregate 15.2M views & 2M sessions in DuckDB into 29 clean features + separate outcomes | `features/customer_features.parquet`, `customer_outcomes.parquet`, `model_columns.json` |
-| [05_clustering.ipynb](notebooks/05_clustering.ipynb) | Compare K-Means (`K=2–12`), K-Prototypes (`K=6–9`, `γ=0.5`), and Ward sanity check (`ARI=0.58`) | `reports/clustering_comparison.csv`, `features/labels_*.parquet` |
-| [06_validation.ipynb](notebooks/06_validation.ipynb) | Bootstrap stability, outcome tests, leakage check (`ARI=0.89`), post-lock answer-key audit (`ARI=0.64`) | `reports/validation_report.md`, `reports/validation_candidates.csv` |
-| [07_personas_and_tiers.ipynb](notebooks/07_personas_and_tiers.ipynb) | Name 7 personas, apply P1–P3 rule, generate heatmap/UMAP, persona cards & demand report | `features/customer_segments.parquet`, `reports/persona_cards/*.md`, `reports/demand_report.md` |
-| [08_deployment_and_refresh.ipynb](notebooks/08_deployment_and_refresh.ipynb) | Walk through Streamlit app, test 6 live profiles, run batch scoring & dry-run refresh | `scripts/score_new_customers.py`, `scripts/monthly_refresh.py`, `docs/runbook.md` |
-| [appendix_model_experiments.ipynb](notebooks/appendix_model_experiments.ipynb) | K-Modes (`K=6–9`), full K-Means (`K=2–12`) table, Gower distance notes, MLflow 20-run query | Full technical appendix |
-
----
+| --- | --- | --- |
+| [01_data_extraction.ipynb](notebooks/01_data_extraction.ipynb) | Connect DuckDB to all 13 Parquet tables, inventory rows and keys, check CSV copies | Table inventory, `data/csv/*.csv` |
+| [02_data_cleaning.ipynb](notebooks/02_data_cleaning.ipynb) | Audit missing values, budget typos, labels, duplicates, and active-lead match rate | `docs/data_quality_log.csv` |
+| [03_eda.ipynb](notebooks/03_eda.ipynb) | Build 10 charts covering seasonality, stamp duty spike, response speed, and 12-month baselines | `reports/figures/eda_*.png`, `docs/eda_summary.md` |
+| [04_feature_engineering.ipynb](notebooks/04_feature_engineering.ipynb) | Aggregate 15.2M views and 2.0M sessions in DuckDB into 29 features plus a separate outcomes table | `features/customer_features.parquet`, `features/customer_outcomes.parquet`, `features/model_columns.json` |
+| [05_clustering.ipynb](notebooks/05_clustering.ipynb) | Compare K-Means (K = 2 to 12), K-Prototypes (K = 6 to 9, gamma = 0.5), and Ward clustering | `reports/clustering_comparison.csv`, `features/labels_*.parquet` |
+| [06_validation.ipynb](notebooks/06_validation.ipynb) | Evaluate bootstrap stability, outcome tests, leakage check, and post-lock answer-key audit | `reports/validation_report.md`, `reports/validation_candidates.csv` |
+| [07_personas_and_tiers.ipynb](notebooks/07_personas_and_tiers.ipynb) | Profile 7 personas, apply P1 to P3 routing rule, and generate persona cards and demand report | `features/customer_segments.parquet`, `reports/persona_cards/*.md`, `reports/demand_report.md` |
+| [08_deployment_and_refresh.ipynb](notebooks/08_deployment_and_refresh.ipynb) | Inspect Streamlit app bundle, test 6 live profiles, and run batch scoring and dry-run refresh | `scripts/score_new_customers.py`, `scripts/monthly_refresh.py`, `docs/runbook.md` |
+| [appendix_model_experiments.ipynb](notebooks/appendix_model_experiments.ipynb) | Document K-Modes (K = 6 to 9), full K-Means K = 2 to 12 table, Gower distance, and MLflow logs | Full technical appendix |
 
 ## 4. Key Findings
-1. **Speed-to-lead and agent seniority drive massive conversion lift:** Leads answered in **under 1 hour convert at 29.7%** (vs **14.2%** at 1–4 hrs, **5.0%** at 4–24 hrs, and **0.6%** over 24 hrs), while Senior agents convert at **25.7%** vs **12.0%** for Juniors (+114.7% lift). March 2025 saw a **+41.8% lead surge** and **+88.8% completion spike** ahead of the stamp duty change.
-2. **Seven stable, leakage-free customer personas explain a 29.5 pp conversion gap and 44× revenue ratio:** `K-Prototypes (K = 7)` achieved **`0.8055`** bootstrap stability, **`0.8878`** leakage-sensitivity ARI (dropping all 6 funnel features), and **`0.6361`** ARI against the restricted hidden-persona answer key (`100.0%` duplicate-merge precision).
-3. **P1–P3 routing unlocks immediate operational focus:** Routing just **19.0% of customers (`Tier P1`)** to a <1 hour senior-agent SLA targets **33.5% of conversions** and **36.3% of total revenue** (£1.47B), while moving **12.4% (`Tier P3`: Passive Window Shoppers, 0.6% conversion)** to automated email nurture frees agent capacity immediately.
-
----
+1. Response speed and agent seniority strongly separate conversion. Leads answered within 1 hour convert at 29.7%, compared with 14.2% at 1 to 4 hours, 5.0% at 4 to 24 hours, and 0.6% after 24 hours. Senior agents convert 25.7% of leads, compared with 12.0% for Junior agents (a 114.7% lift). March 2025 showed a 41.8% lead surge and an 88.8% completion spike ahead of the stamp duty change.
+2. K-Prototypes with K = 7 produced 7 stable, leakage-free segments with a 29.5 percentage-point conversion spread (0.56% to 30.06%) and a 44x mean revenue ratio (£2,098 to £92,226). Bootstrap stability reached 0.8055, leakage-sensitivity ARI reached 0.8878 after removing all 6 sales-funnel features, and the post-lock answer-key ARI reached 0.6361 (with 100.00% duplicate-merge precision).
+3. The P1 to P3 routing rule focuses agent capacity on high-value segments. Tier P1 covers 19.0% of customers yet accounts for 33.5% of conversions and 36.3% of total revenue (£1.47B). Tier P3 covers 12.4% of customers (Passive Window Shoppers, 0.56% conversion) and only 0.5% of conversions, allowing automated email follow-up.
 
 ## 5. Model Results
 
-| Model | K | Gower Silhouette (`n=8,000`) | Bootstrap Stability (30×80% ARI) | Smallest Cluster | Conversion Spread | Status |
-|---|---:|---:|---:|---:|---:|---|
-| K-Prototypes (`γ = 0.5`) | 6 | 0.1446 | 0.7357 ± 0.1810 | 7.02% | 19.7 pp | Rejected (lumps groups) |
-| **K-Prototypes (`γ = 0.5`)** | **7** | **0.1663** | **0.8055 ± 0.1169** | **6.70%** | **29.5 pp** | **Chosen Winner** (`Answer-key ARI = 0.6361`) |
-| K-Prototypes (`γ = 0.5`) | 8 | 0.1412 | 0.8315 ± 0.1073 | 6.37% | 29.6 pp | Rejected (lower Gower sil) |
-| K-Prototypes (`γ = 0.5`) | 9 | 0.1758 | 0.7300 ± 0.1211 | 3.70% | 30.0 pp | Rejected (stability < 0.80) |
-| K-Means (one-hot, 105 dims) | 8 | 0.1539 | 0.9545 ± 0.0625 | 5.47% | 29.6 pp | Baseline (lower mixed-data sil) |
-| K-Modes (quantile-binned) | 6–9 | 0.0703–0.0889 | — | 6.71–10.32% | — | Eliminated (loses numeric detail) |
-
----
+| Model | K | Gower Silhouette (n = 8,000) | Bootstrap Stability (30 x 80% ARI) | Smallest Cluster | Conversion Spread | Status |
+| --- | --- | --- | --- | --- | --- | --- |
+| K-Prototypes (gamma = 0.5) | 6 | 0.1446 | 0.7357 (SD 0.1810) | 7.02% | 19.7 pp | Rejected (merges distinct groups) |
+| K-Prototypes (gamma = 0.5) | 7 | 0.1663 | 0.8055 (SD 0.1169) | 6.70% | 29.5 pp | Selected (answer-key ARI 0.6361) |
+| K-Prototypes (gamma = 0.5) | 8 | 0.1412 | 0.8315 (SD 0.1073) | 6.37% | 29.6 pp | Rejected (lower Gower silhouette) |
+| K-Prototypes (gamma = 0.5) | 9 | 0.1758 | 0.7300 (SD 0.1211) | 3.70% | 30.0 pp | Rejected (stability below 0.80) |
+| K-Means (one-hot, 105 dims) | 8 | 0.1539 | 0.9545 (SD 0.0625) | 5.47% | 29.6 pp | Baseline (lower mixed-data silhouette) |
+| K-Modes (quartile-binned) | 6 to 9 | 0.0703 to 0.0889 | Not run | 6.71% to 10.32% | Not run | Eliminated (loses numeric detail) |
 
 ## 6. Personas and Routing Tiers
 
-**Routing Rule:** `P1` (<1 hr senior SLA): Conv `>= 19%` & Mean Rev `>= £45k` | `P2` (Same-day specialist): Conv `>= 10%` | `P3` (Automated email only): Conv `< 5%`.
+Routing rule: Tier P1 (under 1 hour senior SLA) requires conversion of at least 19% and mean revenue of at least £45,000. Tier P2 (same-day specialist) requires conversion of at least 10% (excluding P1). Tier P3 (automated email only) applies where conversion is below 5%.
 
-| Tier | Seg | Persona Name | Customers (%) | Conv % | Mean Rev / Cust | Late-Pay % (`n` Payers) | Recommended Action |
-|---|---:|---|---:|---:|---:|---:|---|
-| **P1** | 2 | **Portfolio BTL Investors** | 12,348 (12.3%) | **30.1%** | **£92,226** | 3.0% (`3,712`) | Senior investment desk (<1 hr SLA); yield sheets & SPV terms |
-| **P1** | 4 | **Offline Chain-Free Downsizers** | 6,734 (6.7%) | **19.3%** | **£49,068** | 3.7% (`1,297`) | Immediate phone/branch callback (<1 hr SLA); chain-free speed |
-| **P2** | 0 | **Family Home Movers** | 21,174 (21.1%) | 13.0% | £56,366 | 3.0% (`2,752`) | Same-day residential specialist; chain & school-catchment support |
-| **P2** | 5 | **Overseas New-Build Investors** | 7,040 (7.0%) | 11.3% | £56,013 | 7.4% (`795`) | International desk; 3D virtual tours & async off-hours messaging |
-| **P2** | 3 | **Active First-Time Buyers** | 21,925 (21.8%) | 12.6% | £39,673 | 3.5% (`2,762`) | Mobile-friendly nurture; LISA/shared-ownership & mortgage guides |
-| **P2** | 6 | **Urban & Corporate Renters** | 18,897 (18.8%) | 18.8% | £5,062 | **8.7%** (`3,550`) | Fast WhatsApp lettings desk + strict upfront referencing |
-| **P3** | 1 | **Passive Window Shoppers** | 12,455 (12.4%) | **0.6%** | **£2,098** | 1.2% (`70`) | Automated email alerts only; auto-promote to P2 on enquiry |
-
----
+| Tier | Seg | Persona Name | Customers (%) | Conv % | Mean Rev / Cust | Late-Pay % (n Payers) | Recommended Action |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| P1 | 2 | Portfolio BTL Investors | 12,348 (12.3%) | 30.06% | £92,226 | 3.00% (3,712) | Senior investment desk (under 1 hour SLA); yield sheets and SPV terms |
+| P1 | 4 | Offline Chain-Free Downsizers | 6,734 (6.7%) | 19.26% | £49,068 | 3.74% (1,297) | Immediate phone or branch callback (under 1 hour SLA); chain-free speed |
+| P2 | 0 | Family Home Movers | 21,174 (21.1%) | 13.00% | £56,366 | 3.01% (2,752) | Same-day residential specialist; chain and school-catchment support |
+| P2 | 5 | Overseas New-Build Investors | 7,040 (7.0%) | 11.29% | £56,013 | 7.37% (795) | International desk; 3D virtual tours and asynchronous off-hours messaging |
+| P2 | 3 | Active First-Time Buyers | 21,925 (21.8%) | 12.60% | £39,673 | 3.53% (2,762) | Mobile-friendly follow-up; Lifetime ISA, shared-ownership, and mortgage guides |
+| P2 | 6 | Urban & Corporate Renters | 18,897 (18.8%) | 18.79% | £5,062 | 8.74% (3,550) | Fast WhatsApp lettings desk with strict upfront referencing |
+| P3 | 1 | Passive Window Shoppers | 12,455 (12.4%) | 0.56% | £2,098 | 1.19% (70) | Automated email alerts only; promote to P2 automatically on enquiry |
 
 ## 7. Setup
 
-1. **Create the Python 3.11 virtual environment and install dependencies (Windows PowerShell):**
+1. Create the Python 3.11 virtual environment and install dependencies (Windows PowerShell):
    ```powershell
    py -3.11 -m venv .venv
    .\.venv\Scripts\python.exe -m pip install --upgrade pip
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
    .\.venv\Scripts\python.exe -m ipykernel install --sys-prefix --name veltrix-venv --display-name "Python 3.11 (Veltrix .venv)"
    ```
-2. **Run notebooks, MLflow UI, or monthly refresh dry run locally:**
+2. Launch JupyterLab, the local MLflow interface, or the monthly refresh dry run:
    ```powershell
    .\.venv\Scripts\python.exe -m jupyter lab
    $env:MLFLOW_ALLOW_FILE_STORE='true'; .\.venv\Scripts\python.exe -m mlflow ui --backend-store-uri ./mlruns
    .\.venv\Scripts\python.exe scripts/monthly_refresh.py --dry-run
    ```
-3. **Run the Streamlit app locally (or deploy publicly via Streamlit Community Cloud):**
+3. Launch the Streamlit app locally (or deploy via Streamlit Community Cloud):
    ```powershell
    .\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
    ```
-   *To deploy publicly on Streamlit Community Cloud:* connect `earlchirchir/veltrix-segmentation-solo` (`main`), set **Main file path** to `app/streamlit_app.py`, **Requirements file** to `app/requirements.txt`, and **Python version** to `3.11` (the `app/` folder is ~1.0 MB and contains zero raw data).
+   For public deployment on Streamlit Community Cloud, connect the GitHub repository (`main` branch), set the main file path to `app/streamlit_app.py`, set the requirements file to `app/requirements.txt`, and select Python 3.11. The `app/` folder is about 1.0 MB and contains no raw data.
