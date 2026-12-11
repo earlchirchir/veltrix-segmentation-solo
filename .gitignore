@@ -1,0 +1,10 @@
+data/raw/
+data/csv/
+*.parquet
+*.csv
+mlruns/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+~$*
+_restricted/

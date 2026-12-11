@@ -1,0 +1,16 @@
+duckdb
+pandas
+pyarrow
+numpy
+scipy
+scikit-learn
+kmodes
+umap-learn
+mlflow
+seaborn
+matplotlib
+plotly
+streamlit
+python-pptx
+jupyterlab
+ipykernel
