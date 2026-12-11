@@ -1,0 +1,65 @@
+{
+  "numeric_cols": [
+    "is_overseas",
+    "budget_missing",
+    "rent_budget_missing",
+    "clean_buy_budget_gbp",
+    "clean_rent_budget_pcm_gbp",
+    "total_sessions",
+    "night_session_share",
+    "mobile_session_share",
+    "avg_session_duration_sec",
+    "virtual_tour_share",
+    "save_share",
+    "new_build_view_share",
+    "avg_viewed_yield_pct",
+    "enquiry_count",
+    "virtual_visit_share",
+    "median_response_time_min",
+    "days_since_last_activity",
+    "campaign_response_count"
+  ],
+  "categorical_cols": [
+    "customer_type",
+    "age_band",
+    "uk_region_clean",
+    "buyer_position",
+    "finance_type",
+    "primary_intent",
+    "primary_device",
+    "preferred_property_type",
+    "preferred_region_viewed",
+    "main_lead_source",
+    "main_interaction_channel"
+  ],
+  "log1p_cols": [
+    "clean_rent_budget_pcm_gbp",
+    "total_sessions",
+    "enquiry_count",
+    "median_response_time_min",
+    "campaign_response_count"
+  ],
+  "leakage_risk_cols": [
+    "enquiry_count",
+    "virtual_visit_share",
+    "median_response_time_min",
+    "days_since_last_activity",
+    "main_lead_source",
+    "main_interaction_channel"
+  ],
+  "dropped_correlated_cols": [
+    "avg_viewed_price_gbp",
+    "interaction_count",
+    "properties_viewed",
+    "site_visit_count",
+    "unique_properties_viewed"
+  ],
+  "reference_date": "2026-10-01",
+  "row_count": 100573,
+  "imputation_defaults": {
+    "buyer_median_budget_gbp": 305000.0,
+    "renter_median_budget_pcm_gbp": 1500.0,
+    "median_viewed_yield_pct": 5.6145,
+    "median_response_time_min": 207.0
+  }
+}
