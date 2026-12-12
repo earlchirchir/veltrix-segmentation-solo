@@ -2,6 +2,9 @@ data/raw/
 data/csv/
 *.parquet
 *.csv
+!reports/clustering_comparison.csv
+!reports/validation_candidates.csv
+!reports/personas.csv
 mlruns/
 .venv/
 __pycache__/

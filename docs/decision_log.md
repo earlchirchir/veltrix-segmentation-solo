@@ -81,8 +81,8 @@ Running record of every technical and modelling decision made in this project, w
 - Decision: The fitted K-Prototypes (K = 7) model, `StandardScaler`, and column manifest were exported to `app/model/kprototypes_k7_bundle.joblib` (19.8 KB) and verified at 100.0000% match against Step 5 labels across all 100,573 customers. Summary tables were exported as JSON in `app/assets/` so the app requires no CSV files in Git.
 - Reason: Guarantees identical training-to-inference preprocessing and keeps the app lightweight for deployment.
 
-### D7.1: Modular 8-Notebook Structure with Archived Backup
-- Decision: The initial 4 dense notebooks were moved to `notebooks/_archive_v1/` (zero deletions) and replaced by 8 sequential notebooks (`01_data_extraction.ipynb` to `08_deployment_and_refresh.ipynb`) plus `appendix_model_experiments.ipynb`, keeping all K-Prototypes (K = 7) results unchanged.
+### D7.1: Modular 8-Notebook Structure
+- Decision: The workflow was organised into 8 sequential notebooks (`01_data_extraction.ipynb` to `08_deployment_and_refresh.ipynb`) plus `appendix_model_experiments.ipynb`, keeping all K-Prototypes (K = 7) results unchanged.
 - Reason: Shorter single-purpose cells make every analytical step easier to inspect and present live.
 
 ### D7.2: Post-Lock Answer-Key Audit (ARI = 0.6361, 100.00% Duplicate Precision)
