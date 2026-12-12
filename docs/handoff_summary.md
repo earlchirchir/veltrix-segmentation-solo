@@ -1,6 +1,5 @@
 # Hand-Off Summary: Veltrix Customer and Buyer Segmentation
 
-Project root: `C:\Users\earlc\Amdari\Week 11\veltrix-segmentation-solo`
 Repository: `https://github.com/earlchirchir/veltrix-segmentation-solo` (branch `main`, private, synced)
 
 For the full run log, requirement checklist, and commit hashes, see `docs/run_summary.md`.
