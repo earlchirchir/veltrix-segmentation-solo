@@ -22,7 +22,6 @@ veltrix-segmentation-solo/
 ├── notebooks/                   # 8 sequential notebooks and technical appendix
 ├── reports/                     # Validation, demand, and segment reports, 7 persona cards, summary CSVs, PNG figures
 ├── scripts/                     # Standalone batch scoring and dry-run monthly refresh scripts
-├── LICENSE                      # MIT License
 ├── requirements.txt             # Project Python dependencies (Python 3.11)
 └── README.md                    # Project overview and setup guide
 ```
