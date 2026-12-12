@@ -28,7 +28,3 @@ $env:MLFLOW_ALLOW_FILE_STORE='true'
 # Run safe monthly refresh dry run (zero files overwritten)
 .\.venv\Scripts\python.exe scripts/monthly_refresh.py --dry-run
 ```
-
-## 3. Public Deployment Option
-
-The Streamlit app has not been deployed publicly. To publish on Streamlit Community Cloud, connect the GitHub repository (`main` branch), set the main file path to `app/streamlit_app.py`, set the requirements file to `app/requirements.txt`, and select Python 3.11. All app assets use JSON, PNG, and joblib formats, so no CSV files need to be tracked in Git.

@@ -58,7 +58,7 @@ Before every commit, `git diff --cached --name-only` and `git ls-files` confirme
 
 ## 6. Outstanding Items and Re-Run Commands
 
-- Nothing failed and all requirements were met. Public Streamlit Cloud deployment remains optional per Section 7 of `README.md`.
+- Nothing failed and all requirements were met.
 - Re-run all 9 notebooks in PowerShell:
   ```powershell
   foreach ($nb in @(
