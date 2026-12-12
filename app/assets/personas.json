@@ -78,7 +78,7 @@
     "total_revenue_m_gbp":1193.5,
     "payers_n":2752,
     "late_payment_rate_pct":3.01,
-    "description":"Mid-career (35\u201344) mortgage buyers in a property chain searching for ~\u00a3460k semi-detached homes in the South East. Moderate conversion (13.0%) with high transaction value (\u00a356.4k mean revenue) requiring chain-management support."
+    "description":"Mid-career (35-44) mortgage buyers in a property chain searching for ~\u00a3460k semi-detached homes in the South East. Moderate conversion (13.0%) with high transaction value (\u00a356.4k mean revenue) requiring chain-management support."
   },
   {
     "segment":5,
@@ -105,7 +105,7 @@
     "total_revenue_m_gbp":394.33,
     "payers_n":795,
     "late_payment_rate_pct":7.37,
-    "description":"Predominantly overseas (91.8%) cash investors aged 45\u201354 targeting ~\u00a3575k London new-build flats, with 29.1% of web sessions between 22:00 and 06:00 UK time. High revenue per customer (\u00a356.0k) suited to virtual tours and async international follow-up."
+    "description":"Predominantly overseas (91.8%) cash investors aged 45-54 targeting ~\u00a3575k London new-build flats, with 29.1% of web sessions between 22:00 and 06:00 UK time. High revenue per customer (\u00a356.0k) suited to virtual tours and async international follow-up."
   },
   {
     "segment":3,
@@ -132,7 +132,7 @@
     "total_revenue_m_gbp":869.83,
     "payers_n":2762,
     "late_payment_rate_pct":3.53,
-    "description":"Younger (25\u201334) UK mortgage buyers looking for ~\u00a3240k flats in the North West and Midlands, browsing actively (median 11 sessions) and enquiring once. Steady 12.6% conversion and \u00a339.7k mean revenue."
+    "description":"Younger (25-34) UK mortgage buyers looking for ~\u00a3240k flats in the North West and Midlands, browsing actively (median 11 sessions) and enquiring once. Steady 12.6% conversion and \u00a339.7k mean revenue."
   },
   {
     "segment":6,

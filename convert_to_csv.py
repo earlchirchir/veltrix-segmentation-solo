@@ -3,7 +3,7 @@ import time
 from pathlib import Path
 import duckdb
 
-ROOT = Path(r"C:\Users\earlc\Amdari\Week 11\veltrix-segmentation")
+ROOT = Path(__file__).resolve().parent
 RAW_DIR = ROOT / "data" / "raw" / "veltrix_medium"
 OUT_DIR = ROOT / "data" / "csv"
 OUT_DIR.mkdir(parents=True, exist_ok=True)

@@ -1,7 +1,7 @@
 # Veltrix Customer and Buyer Segmentation
 
 ## 1. Overview
-Veltrix is a synthetic UK estate agency and new-homes developer dataset containing 102,000 raw customer records (100,573 unique customers after deduplication) and 19,129,517 rows across 13 Parquet tables from 1 January 2023 to 30 September 2026.
+Veltrix is a synthetic UK estate agency and new-homes developer dataset containing 102,000 raw customer records (100,573 unique customers after deduplication) and 19,079,873 rows across 13 Parquet tables from 1 January 2023 to 30 September 2026.
 
 Treating every enquiry in the same way spends agent time on passive browsers (0.56% conversion) while delaying replies to high-value buyers (replies within 1 hour convert at 29.7%, compared with 0.6% after 24 hours).
 
@@ -77,14 +77,21 @@ Routing rule: Tier P1 (under 1 hour senior SLA) requires conversion of at least 
    .\.venv\Scripts\python.exe -m pip install -r requirements.txt
    .\.venv\Scripts\python.exe -m ipykernel install --sys-prefix --name veltrix-venv --display-name "Python 3.11 (Veltrix .venv)"
    ```
-2. Launch JupyterLab, the local MLflow interface, or the monthly refresh dry run:
+2. Run the notebooks in order (`01` to `08`, plus the optional appendix) using JupyterLab or `nbconvert`:
+   - `notebooks/01_data_extraction.ipynb`
+   - `notebooks/02_data_cleaning.ipynb`
+   - `notebooks/03_eda.ipynb`
+   - `notebooks/04_feature_engineering.ipynb`
+   - `notebooks/05_clustering.ipynb`
+   - `notebooks/06_validation.ipynb`
+   - `notebooks/07_personas_and_tiers.ipynb`
+   - `notebooks/08_deployment_and_refresh.ipynb`
    ```powershell
    .\.venv\Scripts\python.exe -m jupyter lab
    $env:MLFLOW_ALLOW_FILE_STORE='true'; .\.venv\Scripts\python.exe -m mlflow ui --backend-store-uri ./mlruns
    .\.venv\Scripts\python.exe scripts/monthly_refresh.py --dry-run
    ```
-3. Launch the Streamlit app locally (or deploy via Streamlit Community Cloud):
+3. Launch the Streamlit app locally:
    ```powershell
    .\.venv\Scripts\python.exe -m streamlit run app/streamlit_app.py
    ```
-   For public deployment on Streamlit Community Cloud, connect the GitHub repository (`main` branch), set the main file path to `app/streamlit_app.py`, set the requirements file to `app/requirements.txt`, and select Python 3.11. The `app/` folder is about 1.0 MB and contains no raw data.

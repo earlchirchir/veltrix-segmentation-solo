@@ -16,7 +16,7 @@ Environment: `.\.venv\Scripts\python.exe` (Python 3.11.15; Jupyter kernel `veltr
 
 ## 2. Notebook Summaries
 
-- `notebooks/01_data_extraction.ipynb`: Connects DuckDB to all 13 raw Parquet tables (19,129,517 rows), inventories row counts and primary keys (0 duplicates), documents table linkages, and checks that all 13 CSV copies exist in `data/csv/`.
+- `notebooks/01_data_extraction.ipynb`: Connects DuckDB to all 13 raw Parquet tables (19,079,873 rows), inventories row counts and primary keys (0 duplicates), documents table linkages, and checks that all 13 CSV copies exist in `data/csv/`.
 - `notebooks/02_data_cleaning.ipynb`: Audits missing values (`age_band`, `response_time_min`, budgets), budget typos (273 fixed), spelling variants, and exact-hash duplicates (1,427 merged, leaving 100,573 unique customers); confirms a 100.00% active-lead match rate (4,380 of 4,380) and saves `docs/data_quality_log.csv`.
 - `notebooks/03_eda.ipynb`: Produces 10 charts (`reports/figures/eda_*.png`) covering the March 2025 stamp duty spike (+41.8% leads, +88.8% completions), August and December dips, conversion by channel and agent seniority (25.7% Senior vs 12.0% Junior), speed-to-lead (29.7% under 1 hour vs 0.6% over 24 hours), overseas digital signals, and trailing 12-month baselines; saves `docs/eda_summary.md`.
 - `notebooks/04_feature_engineering.ipynb`: Aggregates 15.2M property views and 2.0M web sessions in DuckDB into 29 model features (18 numeric, 11 categorical, 0 nulls; 5 redundant columns above 0.80 correlation excluded) and isolates outcomes in `features/customer_outcomes.parquet`.

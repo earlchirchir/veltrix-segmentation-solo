@@ -5,7 +5,7 @@ Source notebooks: `notebooks/01_data_extraction.ipynb` and `notebooks/02_data_cl
 
 ## 1. Table Inventory and Key Integrity
 
-All 13 tables were audited with DuckDB. Every primary key is unique (0 duplicate primary keys across 19,129,517 total rows).
+All 13 tables were audited with DuckDB. Every primary key is unique (0 duplicate primary keys across 19,079,873 total rows).
 
 | Table | Rows | Columns | Primary Key | Duplicate PKs | Notes |
 | --- | --- | --- | --- | --- | --- |

@@ -6,7 +6,7 @@ Every figure below traces directly to an executed notebook (`notebooks/01_data_e
 
 | Figure | Meaning | Explanation |
 | --- | --- | --- |
-| 19,129,517 rows across 13 tables | Raw synthetic dataset (`property_views` holds 15,163,137 rows, or 1.09 GB as CSV) | Aggregations were run directly on Parquet files in DuckDB instead of loading 15.2M rows into pandas. |
+| 19,079,873 rows across 13 tables | Raw synthetic dataset (`property_views` holds 15,163,137 rows, or 1.09 GB as CSV) | Aggregations were run directly on Parquet files in DuckDB instead of loading 15.2M rows into pandas. |
 | 102,000 to 100,573 customers | 1,427 exact `email_sha256` or `phone_sha256` duplicates merged | Duplicate activity was merged onto the earliest `created_at` record so 1,407 leads, 230 transactions, and 2,237 sessions were preserved (100.00% precision and 71.35% recall against the answer key). |
 | 100.00% active-lead match rate | 4,380 of 4,380 active leads (95,804 of 95,804 total leads) link to one deduplicated `customer_id` | Exceeds the 95% target with 0 orphan leads. |
 | 18.65% missing `age_band` (Individuals) | 28,096 total nulls equal 11,156 structural (100% of SPV and Corporate) plus 16,940 Individuals | Organisations were labelled Not applicable (Org) and missing Individuals were labelled Unknown to keep companies separate from undisclosed people. |

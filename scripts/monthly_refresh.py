@@ -1,4 +1,4 @@
-"""Monthly segmentation refresh script (DRY RUN by default — never overwrites saved outputs).
+"""Monthly segmentation refresh script (DRY RUN by default, never overwrites saved outputs).
 
 Checks:
 1. Confirms all raw Parquet tables, feature tables, and saved model bundle exist.
@@ -24,7 +24,7 @@ DRIFT_WARN_THRESHOLD_PCT = 20.0
 
 def run_refresh(dry_run: bool = True) -> dict:
     ts = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    print(f"=== Veltrix Monthly Segmentation Refresh ({'DRY RUN' if dry_run else 'LIVE'}) — {ts} ===")
+    print(f"=== Veltrix Monthly Segmentation Refresh ({'DRY RUN' if dry_run else 'LIVE'}) at {ts} ===")
 
     feat_path = ROOT / "features" / "customer_features.parquet"
     bundle_path = ROOT / "app" / "model" / "kprototypes_k7_bundle.joblib"
@@ -40,7 +40,7 @@ def run_refresh(dry_run: bool = True) -> dict:
     # Validate zero nulls in model columns before scoring
     model_cols = bundle["num_cols"] + bundle["cat_cols"]
     n_nulls = int(df[model_cols].isna().sum().sum())
-    assert n_nulls == 0, f"Found {n_nulls} nulls in model columns — aborting refresh."
+    assert n_nulls == 0, f"Found {n_nulls} nulls in model columns, aborting refresh."
 
     scored = score_dataframe(df, bundle)
     new_shares = scored["persona_name"].value_counts(normalize=True) * 100.0
